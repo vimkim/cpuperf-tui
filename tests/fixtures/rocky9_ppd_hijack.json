@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-07-06T16:47:05+00:00",
+  "hostname": "server-01",
+  "os_pretty": "Rocky Linux 9.6 (Blue Onyx)",
+  "kernel": "5.14.0-570.30.1.el9_6.x86_64 (x86_64)",
+  "source": "fixture",
+  "cpufreq": {
+    "driver": "intel_cpufreq",
+    "intel_pstate_status": "passive",
+    "min_perf_pct": 20,
+    "available_governors": ["conservative", "ondemand", "userspace", "powersave", "performance", "schedutil"],
+    "governors_by_cpu": {
+      "cpu0": "schedutil",
+      "cpu1": "schedutil"
+    },
+    "unique_governors": ["schedutil"],
+    "epp_values": [],
+    "freq_khz_min": 800000,
+    "freq_khz_avg": 1200000,
+    "freq_khz_max": 2100000
+  },
+  "tuned": {
+    "service": {
+      "name": "tuned.service",
+      "enabled_state": "enabled",
+      "active_state": "active"
+    },
+    "active_profile": "balanced",
+    "profile_mode": "manual",
+    "recommended_profile": "throughput-performance",
+    "available_profiles": ["balanced", "throughput-performance", "latency-performance", "powersave"],
+    "verify_ok": true
+  },
+  "ppd": {
+    "service": {
+      "name": "tuned-ppd.service",
+      "enabled_state": "static",
+      "active_state": "active"
+    },
+    "base_profile": "balanced",
+    "conf_default": "balanced",
+    "dbus_files": [
+      "/usr/share/dbus-1/system-services/org.freedesktop.UPower.PowerProfiles.service",
+      "/usr/share/dbus-1/system-services/net.hadess.PowerProfiles.service"
+    ]
+  },
+  "cpupower": {
+    "service": {
+      "name": "cpupower.service",
+      "enabled_state": "disabled",
+      "active_state": "inactive"
+    },
+    "sysconfig_start_opts": "frequency-set -g performance",
+    "sysconfig_stop_opts": "",
+    "legacy_default_exists": true
+  },
+  "boot_guard": {
+    "service": {
+      "name": "force-cpu-performance.service",
+      "enabled_state": "not-found",
+      "active_state": "inactive"
+    },
+    "script_exists": false,
+    "unit_exists": false
+  }
+}

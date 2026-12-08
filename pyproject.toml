@@ -1,0 +1,34 @@
+[project]
+name = "cpuperf-tui"
+version = "0.1.0"
+description = "Inspect, plan, verify, and safely manage Linux CPU frequency policy across TuneD, tuned-ppd, cpupower, sysfs, and boot guards"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = ["textual>=6,<7"]
+
+[project.scripts]
+cpuperf-tui = "cpuperf_tui.__main__:main"
+cpuperf = "cpuperf_tui.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=1", "mypy>=1.18", "ruff>=0.13"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
