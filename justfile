@@ -1,3 +1,5 @@
+ARCHIFY := env("ARCHIFY", home_directory() / ".agents/skills/archify")
+
 [private]
 default:
     @just --list
@@ -52,3 +54,7 @@ check:
 # Remove local test, lint, and build caches
 clean:
     rm -rf .pytest_cache .mypy_cache .ruff_cache dist
+
+# Regenerate README Archify light and dark SVGs
+readme-diagrams:
+    ARCHIFY="{{ARCHIFY}}" bash scripts/render-readme-diagrams.sh

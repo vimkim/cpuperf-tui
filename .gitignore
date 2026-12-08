@@ -7,3 +7,6 @@ __pycache__/
 dist/
 *.egg-info/
 collected-*.json
+assets/readme/source/*.finalize*.json
+assets/readme/source/*.delivery.json
+.archify/

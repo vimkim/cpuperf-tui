@@ -1,0 +1,187 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "cpuperf-tui 5-Layer Policy Workflow",
+    "locale": "en",
+    "output": "how-it-works.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/vimkim/cpuperf-tui.git",
+      "provider": "github",
+      "revision": "3be2270e0f3bd9f1c9cd3a5524fd386b88449dc3"
+    },
+    "legend": {
+      "entries": {
+        "frontend": { "label": "CLI / TUI" },
+        "backend": { "label": "Pure domain core" },
+        "security": { "label": "Safety gate" },
+        "messagebus": { "label": "Host adapter" },
+        "database": { "label": "Offline fixture" },
+        "external": { "label": "Linux 5-layer host" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "ui", "label": "CLI & TUI" },
+    { "id": "core", "label": "Pure Domain Core" },
+    { "id": "guard", "label": "Safety & Offline", "variant": "exception" },
+    { "id": "sys", "label": "SystemPort & Host" }
+  ],
+  "phases": [
+    { "id": "inspect", "label": "Observe + Diagnose", "fromCol": 0, "toCol": 1 },
+    { "id": "plan", "label": "Plan + Gate", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "converge", "label": "Apply + Verify", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": [
+    "cli_tui",
+    "observe_diag",
+    "planner",
+    "confirm_gate",
+    "apply_steps",
+    "host_layers",
+    "verify_out"
+  ],
+  "nodes": [
+    {
+      "id": "cli_tui",
+      "lane": "ui",
+      "col": 0,
+      "type": "frontend",
+      "label": "CLI / TUI",
+      "sublabel": "commands + TUI",
+      "sources": [
+        { "path": "src/cpuperf_tui/cli.py", "line": 399, "end_line": 468 },
+        { "path": "src/cpuperf_tui/tui.py", "line": 85, "end_line": 165 }
+      ]
+    },
+    {
+      "id": "live_port",
+      "lane": "sys",
+      "col": 0,
+      "type": "messagebus",
+      "label": "LiveLinuxPort",
+      "sublabel": "sysfs + systemd",
+      "sources": [
+        { "path": "src/cpuperf_tui/ports.py", "line": 53, "end_line": 151 }
+      ]
+    },
+    {
+      "id": "offline_port",
+      "lane": "guard",
+      "col": 0,
+      "type": "database",
+      "label": "Offline Fixture",
+      "sublabel": "SnapshotReadOnlyPort",
+      "tag": "--offline",
+      "sources": [
+        { "path": "src/cpuperf_tui/ports.py", "line": 154, "end_line": 191 },
+        { "path": "src/cpuperf_tui/cli.py", "line": 123, "end_line": 132 }
+      ]
+    },
+    {
+      "id": "observe_diag",
+      "lane": "core",
+      "col": 1,
+      "type": "backend",
+      "label": "Observe & Diagnose",
+      "sublabel": "5-layer HostSnapshot",
+      "tag": "drift + conflicts",
+      "sources": [
+        { "path": "src/cpuperf_tui/core.py", "line": 265, "end_line": 391 },
+        { "path": "src/cpuperf_tui/core.py", "line": 406, "end_line": 519 }
+      ]
+    },
+    {
+      "id": "planner",
+      "lane": "core",
+      "col": 2,
+      "type": "backend",
+      "label": "Build Plan",
+      "sublabel": "PolicyPlan steps",
+      "tag": "target mode",
+      "sources": [
+        { "path": "src/cpuperf_tui/core.py", "line": 579, "end_line": 934 }
+      ]
+    },
+    {
+      "id": "confirm_gate",
+      "lane": "guard",
+      "col": 3,
+      "type": "security",
+      "label": "Confirm & Root Gate",
+      "sublabel": "--yes / modal + sudo",
+      "tag": "blocked offline",
+      "sources": [
+        { "path": "src/cpuperf_tui/cli.py", "line": 565, "end_line": 597 },
+        { "path": "src/cpuperf_tui/tui.py", "line": 334, "end_line": 354 }
+      ]
+    },
+    {
+      "id": "apply_steps",
+      "lane": "core",
+      "col": 4,
+      "type": "backend",
+      "label": "Apply Plan",
+      "sublabel": "backup + execute",
+      "sources": [
+        { "path": "src/cpuperf_tui/core.py", "line": 937, "end_line": 1023 }
+      ]
+    },
+    {
+      "id": "host_layers",
+      "lane": "sys",
+      "col": 4,
+      "type": "external",
+      "label": "5 Linux Layers",
+      "sublabel": "TuneD, PPD, cpupower, sysfs",
+      "tag": "backup first",
+      "sources": [
+        { "path": "src/cpuperf_tui/core.py", "line": 38, "end_line": 50 },
+        { "path": "src/cpuperf_tui/ports.py", "line": 111, "end_line": 151 }
+      ]
+    },
+    {
+      "id": "verify_out",
+      "lane": "ui",
+      "col": 5,
+      "type": "frontend",
+      "label": "Verify & Output",
+      "sublabel": "JSON / plain / TUI",
+      "tag": "re-observed",
+      "sources": [
+        { "path": "src/cpuperf_tui/core.py", "line": 1026, "end_line": 1073 },
+        { "path": "src/cpuperf_tui/cli.py", "line": 469, "end_line": 520 }
+      ]
+    }
+  ],
+  "edges": [
+    { "id": "cli-observe", "from": "cli_tui", "to": "observe_diag", "label": "command", "variant": "emphasis" },
+    { "id": "live-observe", "from": "live_port", "to": "observe_diag", "label": "live read", "variant": "default" },
+    { "id": "offline-observe", "from": "offline_port", "to": "observe_diag", "label": "fixture JSON", "variant": "dashed", "role": "branch" },
+    { "id": "observe-plan", "from": "observe_diag", "to": "planner", "label": "HostSnapshot", "variant": "emphasis" },
+    { "id": "plan-gate", "from": "planner", "to": "confirm_gate", "label": "apply?", "variant": "security" },
+    { "id": "gate-apply", "from": "confirm_gate", "to": "apply_steps", "label": "approved", "variant": "emphasis" },
+    { "id": "apply-host", "from": "apply_steps", "to": "host_layers", "label": "sudo write", "variant": "security" },
+    { "id": "host-verify", "from": "host_layers", "to": "verify_out", "label": "re-observe", "variant": "emphasis" },
+    { "id": "plan-verify", "from": "planner", "to": "verify_out", "label": "read-only verify", "variant": "dashed", "role": "branch" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Pure Domain Boundary",
+      "items": [
+        "core.py reads and mutates hosts exclusively through SystemPort",
+        "SnapshotReadOnlyPort blocks all commands and writes in --offline mode"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "5-Layer Convergence",
+      "items": [
+        "Backups write to /root/cpupower-fix-backup/<ts> before the first change",
+        "apply_plan re-runs observe() and diagnose() after executing steps"
+      ]
+    }
+  ]
+}

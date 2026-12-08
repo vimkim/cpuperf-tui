@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="hero-dark-title hero-dark-desc">
+  <title id="hero-dark-title">cpuperf-tui Linux CPU frequency policy hero banner</title>
+  <desc id="hero-dark-desc">Editorial banner for cpuperf-tui showing its five-layer Linux CPU frequency policy ownership summary in dark theme.</desc>
+  <rect x="1" y="1" width="1198" height="318" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <rect x="48" y="48" width="4" height="22" rx="2" fill="#2dd4bf"/>
+  <text x="62" y="65" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" font-weight="600" letter-spacing="0.06em" fill="#2dd4bf">LINUX CPU FREQUENCY POLICY</text>
+  <text x="48" y="132" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif" font-size="48" font-weight="700" fill="#f0f6fc">cpuperf-tui</text>
+  <text x="48" y="174" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif" font-size="21" font-weight="400" fill="#c9d1d9">Inspect, plan, and verify Linux CPU frequency policy</text>
+  <text x="48" y="204" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif" font-size="21" font-weight="400" fill="#c9d1d9">across all five layers from CLI or TUI.</text>
+  <rect x="48" y="236" width="548" height="44" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="66" y="264" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" fill="#c9d1d9"><tspan fill="#2dd4bf" font-weight="600">$ </tspan>cpuperf verify --expect server-performance</text>
+  <rect x="636" y="36" width="516" height="248" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="656" y="66" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" font-weight="600" fill="#8b949e">5-LAYER OWNERSHIP</text>
+  <text x="1132" y="66" text-anchor="end" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" font-weight="600" fill="#2dd4bf">server-performance</text>
+  <line x1="656" y1="80" x2="1132" y2="80" stroke="#30363d" stroke-width="1"/>
+  <circle cx="664" cy="106" r="4" fill="#2dd4bf"/>
+  <text x="680" y="112" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" font-weight="600" fill="#f0f6fc">tuned.service</text>
+  <text x="1132" y="112" text-anchor="end" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" fill="#2dd4bf">throughput-performance</text>
+  <circle cx="664" cy="142" r="4" fill="#2dd4bf"/>
+  <text x="680" y="148" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" font-weight="600" fill="#f0f6fc">tuned-ppd.service</text>
+  <text x="1132" y="148" text-anchor="end" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" fill="#2dd4bf">masked</text>
+  <circle cx="664" cy="178" r="4" fill="#8b949e"/>
+  <text x="680" y="184" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" font-weight="600" fill="#f0f6fc">cpupower.service</text>
+  <text x="1132" y="184" text-anchor="end" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" fill="#8b949e">disabled</text>
+  <circle cx="664" cy="214" r="4" fill="#2dd4bf"/>
+  <text x="680" y="220" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" font-weight="600" fill="#f0f6fc">boot-guard</text>
+  <text x="1132" y="220" text-anchor="end" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" fill="#2dd4bf">enabled</text>
+  <circle cx="664" cy="250" r="4" fill="#2dd4bf"/>
+  <text x="680" y="256" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" font-weight="600" fill="#f0f6fc">kernel sysfs</text>
+  <text x="1132" y="256" text-anchor="end" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" fill="#2dd4bf">performance</text>
+</svg>
