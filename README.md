@@ -20,7 +20,7 @@
   </picture>
 </p>
 
-Every command reads host state through `SystemPort` into a five-layer `HostSnapshot`, diagnoses drift and service conflicts in pure domain code, and builds an idempotent `PolicyPlan` before touching the host. Live changes back up existing TuneD, `cpupower`, and boot-guard files under `/root/cpupower-fix-backup/` and re-observe the host after execution, while `--offline` binds `SnapshotReadOnlyPort` so commands inspect or plan against saved JSON snapshots without root access or host writes.
+Every command reads host state through `SystemPort` into a five-layer `HostSnapshot`, diagnoses drift and service conflicts in pure domain code, and builds an idempotent `PolicyPlan` before touching the host. A live `apply` first backs up existing TuneD, `cpupower`, and boot-guard files under `/root/cpupower-fix-backup/`, then runs the plan steps and reads host state again. With `--offline`, commands bind `SnapshotReadOnlyPort` and inspect or plan against saved JSON snapshots without root access or host writes.
 
 Managed layers:
 
